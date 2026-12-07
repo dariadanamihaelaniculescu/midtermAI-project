@@ -1,0 +1,35 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+
+# Environment variables
+.env
+
+# Data (large files)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Results (generated outputs)
+results/plots/*
+results/metrics/*
+!results/plots/.gitkeep
+!results/metrics/.gitkeep
+
+# Model files
+*.keras
+*.h5
+*.pkl
