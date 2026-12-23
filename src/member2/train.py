@@ -59,6 +59,8 @@ def train_model(
     batch_size: int = 32,
     class_weight: dict[int, float] | str | None = None,
     early_stopping_patience: int = 10,
+    early_stopping_monitor: str = "val_loss",
+    early_stopping_mode: str = "auto",
     model_save_path: str | Path = "models/saved_models/ann_model.keras",
     history_save_path: str | Path = "models/saved_models/training_history.json",
     config_save_path: str | Path = "models/saved_models/model_config.json",
@@ -87,6 +89,8 @@ def train_model(
             to auto-compute weights on the training subset after the
             validation split. None disables class weighting.
         early_stopping_patience: Epochs to wait before early stopping.
+        early_stopping_monitor: Metric name to monitor for early stopping.
+        early_stopping_mode: One of "auto", "min", or "max".
         model_save_path: Path to save the trained model.
         history_save_path: Path to save the training history JSON.
         config_save_path: Path to save the model configuration JSON.
@@ -140,7 +144,8 @@ def train_model(
 
     callbacks = [
         keras.callbacks.EarlyStopping(
-            monitor="val_loss",
+            monitor=early_stopping_monitor,
+            mode=early_stopping_mode,
             patience=early_stopping_patience,
             restore_best_weights=True,
             verbose=1,
@@ -176,6 +181,8 @@ def train_model(
         "max_epochs": epochs,
         "batch_size": batch_size,
         "early_stopping_patience": early_stopping_patience,
+        "early_stopping_monitor": early_stopping_monitor,
+        "early_stopping_mode": early_stopping_mode,
         "seed": seed,
         "class_weight": class_weight,
         "model_path": str(model_save_path),

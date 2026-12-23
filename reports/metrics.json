@@ -1,0 +1,125 @@
+{
+  "test": {
+    "threshold": 0.30262525050100203,
+    "pr_auc": 0.8123796769816966,
+    "roc_auc": 0.9847359233548492,
+    "precision": 0.27586206896551724,
+    "recall": 0.9411764705882353,
+    "f1": 0.4266666666666667,
+    "cost": 216,
+    "confusion_matrix": [
+      [
+        1323,
+        126
+      ],
+      [
+        3,
+        48
+      ]
+    ]
+  },
+  "cv": {
+    "n_rows": 8500,
+    "n_folds": 5,
+    "mean_pr_auc": 0.757451771429556,
+    "std_pr_auc": 0.07309246891226284,
+    "mean_recall": 0.8992135511191772,
+    "std_recall": 0.08446608427623815,
+    "mean_precision": 0.27092839099615584,
+    "std_precision": 0.07644480259873579,
+    "mean_cost": 327.2,
+    "per_fold": [
+      {
+        "fold": 1,
+        "threshold": 0.5461523046092185,
+        "pr_auc": 0.7320263458685193,
+        "precision": 0.2983425414364641,
+        "recall": 0.9473684210526315,
+        "f1": 0.453781512605042,
+        "cost": 217,
+        "fp": 127,
+        "fn": 3
+      },
+      {
+        "fold": 2,
+        "threshold": 0.5461523046092185,
+        "pr_auc": 0.643017963068721,
+        "precision": 0.23267326732673269,
+        "recall": 0.8245614035087719,
+        "f1": 0.36293436293436293,
+        "cost": 455,
+        "fp": 155,
+        "fn": 10
+      },
+      {
+        "fold": 3,
+        "threshold": 0.2672745490981964,
+        "pr_auc": 0.822508496101778,
+        "precision": 0.19256756756756757,
+        "recall": 0.9827586206896551,
+        "f1": 0.3220338983050847,
+        "cost": 269,
+        "fp": 239,
+        "fn": 1
+      },
+      {
+        "fold": 4,
+        "threshold": 0.33797595190380764,
+        "pr_auc": 0.8121504560041894,
+        "precision": 0.2412280701754386,
+        "recall": 0.9482758620689655,
+        "f1": 0.38461538461538464,
+        "cost": 263,
+        "fp": 173,
+        "fn": 3
+      },
+      {
+        "fold": 5,
+        "threshold": 0.6698797595190381,
+        "pr_auc": 0.7775555961045719,
+        "precision": 0.3898305084745763,
+        "recall": 0.7931034482758621,
+        "f1": 0.5227272727272727,
+        "cost": 432,
+        "fp": 72,
+        "fn": 12
+      }
+    ]
+  },
+  "model_config": {
+    "architecture": "MLP [64,32,16]",
+    "hidden_layers": [
+      64,
+      32,
+      16
+    ],
+    "threshold": 0.30262525050100203,
+    "cost_at_threshold": 174,
+    "seed": 42,
+    "dropout_rate": 0.2,
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "early_stopping_monitor": "val_auc_pr",
+    "early_stopping_mode": "max",
+    "early_stopping_patience": 10,
+    "epochs_trained": 59,
+    "feature_names": [
+      "air_temp_k",
+      "process_temp_k",
+      "rotational_speed_rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "type_L",
+      "type_M",
+      "type_H",
+      "temp_diff",
+      "power",
+      "strain"
+    ],
+    "class_weights": {
+      "0": 0.517522,
+      "1": 14.767932
+    },
+    "val_pr_auc": 0.8134504869732004
+  }
+}
