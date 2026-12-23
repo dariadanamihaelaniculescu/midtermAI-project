@@ -1,0 +1,13 @@
+[
+  "air_temp_k",
+  "process_temp_k",
+  "rotational_speed_rpm",
+  "torque_nm",
+  "tool_wear_min",
+  "type_L",
+  "type_M",
+  "type_H",
+  "temp_diff",
+  "power",
+  "strain"
+]

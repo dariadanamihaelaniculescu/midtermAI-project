@@ -10,6 +10,7 @@ __pycache__/
 
 # OS
 .DS_Store
+*:Zone.Identifier
 
 # IDE
 .idea/
@@ -17,11 +18,8 @@ __pycache__/
 # Environment variables
 .env
 
-# Data (large files)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+# Data — track raw dataset and processed outputs
+# (teammates need these; re-generating requires the pipeline)
 
 # Results (generated outputs)
 results/plots/*
