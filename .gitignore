@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+*:Zone.Identifier
+
+# IDE
+.idea/
+
+# Environment variables
+.env
+
+# Data — track raw dataset and processed outputs
+# (teammates need these; re-generating requires the pipeline)
+
+# Results (generated outputs)
+results/plots/*
+results/metrics/*
+!results/plots/.gitkeep
+!results/metrics/.gitkeep
+
+# Model files
+*.keras
+*.h5
+*.pkl

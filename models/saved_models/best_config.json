@@ -1,0 +1,36 @@
+{
+  "architecture": "MLP [64,32,16]",
+  "hidden_layers": [
+    64,
+    32,
+    16
+  ],
+  "threshold": 0.30262525050100203,
+  "cost_at_threshold": 174,
+  "seed": 42,
+  "dropout_rate": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "early_stopping_monitor": "val_auc_pr",
+  "early_stopping_mode": "max",
+  "early_stopping_patience": 10,
+  "epochs_trained": 59,
+  "feature_names": [
+    "air_temp_k",
+    "process_temp_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "type_L",
+    "type_M",
+    "type_H",
+    "temp_diff",
+    "power",
+    "strain"
+  ],
+  "class_weights": {
+    "0": 0.517522,
+    "1": 14.767932
+  },
+  "val_pr_auc": 0.8134504869732004
+}
