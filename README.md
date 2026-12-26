@@ -84,7 +84,8 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 ## Author
 
 Sai Aditya
-
+Daria
+Tala  
 ## Dataset
 
 Matzka, S. (2020). AI4I 2020 Predictive Maintenance Dataset. UCI Machine Learning Repository.
