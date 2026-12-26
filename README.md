@@ -82,9 +82,8 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 - The autoencoder is a weak detector (validation PR-AUC 0.13) and is used only for visualisation.
 
 ## Author
-
-Sai Aditya
-Daria
+Sai Aditya,
+Daria,
 Tala  
 ## Dataset
 
