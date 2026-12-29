@@ -1,4 +1,4 @@
-"""Utility functions for the Member 2 neural network pipeline."""
+"""Utility functions for the neural network pipeline."""
 
 import logging
 import os
@@ -33,8 +33,8 @@ def create_output_directories(base_path: str | Path) -> dict[str, Path]:
     dirs = {
         "saved_models": base / "models" / "saved_models",
         "preprocessing_objects": base / "models" / "preprocessing_objects",
-        "plots": base / "results" / "plots",
-        "metrics": base / "results" / "metrics",
+        "plots": base / "reports" / "figures",
+        "metrics": base / "reports",
     }
     for name, path in dirs.items():
         path.mkdir(parents=True, exist_ok=True)

@@ -1,12 +1,12 @@
-"""Prediction interface for Member 3 integration (Streamlit / SHAP).
+"""Prediction interface, including a wrapper for SHAP.
 
-Usage for Member 3
-------------------
+Usage
+-----
 1. Load the trained model and preprocessing pipeline::
 
        from src.member2.predict import load_prediction_pipeline, predict_single
        model, preprocessor = load_prediction_pipeline(
-           model_path="models/saved_models/ann_model.keras",
+           model_path="models/saved_models/best_model.keras",
            preprocessor_path="models/preprocessing_objects/preprocessor.pkl",
        )
 
@@ -34,8 +34,8 @@ Usage for Member 3
        predict_fn = make_shap_predict_fn(model, preprocessor=preprocessor)
        probabilities = predict_fn(X_raw)
 
-Feature order must match the order used during training (provided by
-Member 1's preprocessing pipeline).
+Feature order must match the order used during training (see
+``data/processed/feature_names.json``).
 
 The ``preprocessor`` parameter accepts any object with a ``.transform()``
 method: a StandardScaler, ColumnTransformer, Pipeline, or any compatible
@@ -219,13 +219,13 @@ def make_shap_predict_fn(
     internally. Use this when SHAP explanations should be in the raw
     (untransformed) feature space.
 
-    Example for Member 3::
+    Example::
 
         from src.member2.predict import load_prediction_pipeline, make_shap_predict_fn
         import shap
 
         model, preprocessor = load_prediction_pipeline(
-            model_path="models/saved_models/final_ann.keras",
+            model_path="models/saved_models/best_model.keras",
             preprocessor_path="models/preprocessing_objects/preprocessor.pkl",
         )
 
