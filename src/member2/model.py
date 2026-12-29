@@ -17,6 +17,7 @@ def build_model(
     activation: str = "relu",
     output_activation: str = "sigmoid",
     dropout_rate: float = 0.0,
+    optimizer: "keras.optimizers.Optimizer | None" = None,
 ) -> keras.Model:
     """Build and compile a configurable binary classification ANN.
 
@@ -29,6 +30,8 @@ def build_model(
         output_activation: Activation function for the output layer.
         dropout_rate: Dropout rate applied after each hidden layer.
             Set to 0.0 to disable dropout.
+        optimizer: Optional pre-configured Keras optimizer instance.
+            When None, Adam with learning_rate is used.
 
     Returns:
         A compiled Keras Sequential model.
@@ -49,8 +52,11 @@ def build_model(
 
     model.add(keras.layers.Dense(1, activation=output_activation, name="output"))
 
+    if optimizer is None:
+        optimizer = keras.optimizers.Adam(learning_rate=learning_rate)
+
     model.compile(
-        optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
+        optimizer=optimizer,
         loss="binary_crossentropy",
         metrics=[
             "accuracy",
