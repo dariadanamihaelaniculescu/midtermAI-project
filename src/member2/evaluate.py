@@ -1,4 +1,4 @@
-"""Model evaluation functions for the Member 2 neural network pipeline."""
+"""Model evaluation functions for the neural network pipeline."""
 
 import json
 import logging

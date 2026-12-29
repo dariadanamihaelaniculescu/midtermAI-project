@@ -1,4 +1,4 @@
-"""Member 2: Neural network module for predictive maintenance."""
+"""Neural network module for predictive maintenance."""
 
 from src.member2.model import build_model, get_model_summary, load_saved_model
 from src.member2.predict import make_shap_predict_fn
