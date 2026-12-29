@@ -18,16 +18,12 @@ __pycache__/
 # Environment variables
 .env
 
-# Data — track raw dataset and processed outputs
-# (teammates need these; re-generating requires the pipeline)
-
-# Results (generated outputs)
-results/plots/*
-results/metrics/*
-!results/plots/.gitkeep
-!results/metrics/.gitkeep
-
 # Model files
 *.keras
+!models/saved_models/best_model.keras
 *.h5
 *.pkl
+
+# Local tool settings
+CLAUDE.md
+.claude/

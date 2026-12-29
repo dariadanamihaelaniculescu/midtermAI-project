@@ -45,7 +45,7 @@ git clone https://github.com/dariadanamihaelaniculescu/midtermAI-project.git
 cd midtermAI-project
 python3.11 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt jupyter
+pip install -r requirements.txt
 ```
 
 ## Running the project
@@ -60,10 +60,12 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/02_final_model.ipynb
 ```
 
+To run the tests: `python -m pytest src`
+
 - Notebook 01 retrains the models and overwrites the saved model.
 - Notebook 02 includes a SHAP step that can take more than 10 minutes on a CPU.
 - No GPU is needed. TensorFlow may print CUDA warnings, which can be ignored.
-- Small differences in the results are possible with other hardware or package versions.
+- The saved model gives the same test results on other computers. Cross-validation retrains the model, so it can vary slightly. On a second computer, recall was 92.0%, precision 25.5% and PR-AUC 0.758.
 
 ## Method
 
@@ -81,10 +83,10 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 - In 27 rows, the failure label disagrees with the failure modes. These rows were kept unchanged.
 - The autoencoder is a weak detector (validation PR-AUC 0.13) and is used only for visualisation.
 
-## Author
-Sai Aditya,
-Daria,
-Tala  
+## Authors
+
+Sai Aditya, Daria, Tala
+
 ## Dataset
 
 Matzka, S. (2020). AI4I 2020 Predictive Maintenance Dataset. UCI Machine Learning Repository.
