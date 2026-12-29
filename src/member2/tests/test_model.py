@@ -1,4 +1,4 @@
-"""Unit tests for the Member 2 neural network pipeline."""
+"""Unit tests for the neural network pipeline."""
 
 import json
 import logging
