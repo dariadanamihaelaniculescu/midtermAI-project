@@ -17,6 +17,8 @@ The final model is a multilayer perceptron with hidden layers of 64, 32 and 16 u
 
 Cost = 30 × missed failures + false alarms, using the paper's 30:1 cost ratio. The paper's precision and cost are calculated from its confusion matrix.
 
+The full write-up is in [reports/Final_Report.pdf](reports/Final_Report.pdf).
+
 The MLP does not clearly beat the paper's bagged trees. It catches most failures, but about 3 in 4 alarms are false. Full metrics are in `reports/metrics.json`.
 
 ## Project structure
@@ -28,12 +30,16 @@ notebooks/
   00_data_preprocessing.ipynb   Data checks, plots, features, split, scaling
   01_model_experiments.ipynb    Model comparison, threshold, autoencoder
   02_final_model.ipynb          Test results, cross-validation, SHAP
+  03_optimizer_comparison.ipynb Comparison of five optimizers
 src/member1/                    Preprocessing code
 src/member2/                    Model, training and evaluation code
 models/preprocessing_objects/   Fitted scaler
 models/saved_models/            Trained model and its settings
 reports/figures/                All plots
 reports/metrics.json            Test and cross-validation metrics
+reports/optimizer_results.json  Optimizer comparison results
+reports/Final_Report.pdf        Full project report
+requirements-lock.txt           Exact package versions used
 ```
 
 ## Setup
@@ -58,10 +64,12 @@ To run them again, keep this order:
 jupyter nbconvert --to notebook --execute --inplace notebooks/00_data_preprocessing.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/01_model_experiments.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/02_final_model.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/03_optimizer_comparison.ipynb
 ```
 
 To run the tests: `python -m pytest src`
 
+- Notebook 03 trains 45 networks to compare optimizers. It does not change the final model.
 - Notebook 01 retrains the models and overwrites the saved model.
 - Notebook 02 includes a SHAP step that can take more than 10 minutes on a CPU.
 - No GPU is needed. TensorFlow may print CUDA warnings, which can be ignored.
